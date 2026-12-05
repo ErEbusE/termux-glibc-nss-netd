@@ -1,4 +1,4 @@
-# nss-netd
+# termux-glibc-nss-netd
 
 面向 Android Termux `glibc` 环境的轻量级 glibc NSS（Name Service Switch）域名解析模块，直接通过 `/dev/socket/dnsproxyd` 向 Android 系统 `netd` 查询 DNS。
 
@@ -25,18 +25,18 @@
 **方式 A：从 GitHub Release 一键安装预编译版（推荐，无需安装编译器）**
 
 ```sh
-curl -fsSL https://github.com/ErEbusE/nss-netd/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/ErEbusE/termux-glibc-nss-netd/releases/latest/download/install.sh | bash
 ```
 
-> 安装指定版本：`curl -fsSL https://github.com/ErEbusE/nss-netd/releases/download/<tag>/install.sh | bash -s -- -r <tag>`
+> 安装指定版本：`curl -fsSL https://github.com/ErEbusE/termux-glibc-nss-netd/releases/download/<tag>/install.sh | bash -s -- -r <tag>`
 
 **方式 B：本地从源码编译安装**
 
 需要安装 glibc 编译器：`pkg install gcc-glibc make`
 
 ```sh
-git clone https://github.com/ErEbusE/nss-netd.git
-cd nss-netd
+git clone https://github.com/ErEbusE/termux-glibc-nss-netd.git
+cd termux-glibc-nss-netd
 make && make install
 ```
 
@@ -57,7 +57,7 @@ env -u LD_PRELOAD "$PREFIX/glibc/bin/getent" ahosts registry.npmjs.org
 ## 卸载
 
 ```sh
-curl -fsSL https://github.com/ErEbusE/nss-netd/releases/latest/download/install.sh | bash -s -- --uninstall
+curl -fsSL https://github.com/ErEbusE/termux-glibc-nss-netd/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
 或在仓库目录执行 `make uninstall`。卸载会移除 `$PREFIX/glibc/lib/libnss_netd.so.2` 并清理 `$PREFIX/glibc/etc/nsswitch.conf`。

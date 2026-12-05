@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 
-REPO="${NSS_NETD_REPO:-ErEbusE/nss-netd}"
+REPO="${NSS_NETD_REPO:-ErEbusE/termux-glibc-nss-netd}"
 PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 GLIBC_PREFIX="${GLIBC_PREFIX:-$PREFIX/glibc}"
 INSTALL_LIB="$GLIBC_PREFIX/lib/libnss_netd.so.2"

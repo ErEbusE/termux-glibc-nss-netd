@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install aarch64 glibc cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+      - name: Build libnss_netd.so.2 (aarch64)
+        run: |
+          make GLIBC_CC=aarch64-linux-gnu-gcc
+          aarch64-linux-gnu-strip --strip-unneeded build/libnss_netd.so.2
+
+      - name: Verify ELF ABI, symbols, and scripts
+        run: |
+          bash -n install.sh
+          file build/libnss_netd.so.2 | grep -q 'ELF 64-bit LSB shared object, ARM aarch64'
+          readelf -d build/libnss_netd.so.2 | grep -q 'SONAME.*\[libnss_netd\.so\.2\]'
+          for sym in _nss_netd_gethostbyname_r _nss_netd_gethostbyname2_r _nss_netd_gethostbyname3_r _nss_netd_gethostbyname4_r; do
+            nm -D --defined-only build/libnss_netd.so.2 | grep -q " $sym\$"
+          done
+          # Ensure no GLIBC symbol newer than 2.17 is required
+          ! readelf --version-info build/libnss_netd.so.2 | grep -E 'Name: GLIBC_2\.(1[89]|[2-9][0-9])'
+          ls -lh build/libnss_netd.so.2
